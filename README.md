@@ -55,7 +55,7 @@ If `GEMINI_API_KEY` is not set, the tool works fully offline with rule-based tri
 
 ## Report Preview
 
-<!-- Drag and drop triage_report.png here on GitHub -->
+<img width="1911" height="942" alt="Capture d&#39;écran 2026-12-18 145833" src="https://github.com/user-attachments/assets/4f24a30f-b3d9-4f12-ae8a-ab62a69b3d47" />
 
 ## Files
 

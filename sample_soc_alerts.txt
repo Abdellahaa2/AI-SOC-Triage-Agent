@@ -1,0 +1,3 @@
+[2026-12-17 15:07:54] [HIGH] Suspicious PowerShell activity: powershell.exe -NoProfile -Command "Invoke-WebRequest -Uri 'http://example.com' -UseBasicParsing"
+[2026-12-17 15:22:00] [HIGH] Possible brute force: 8 failed logins in last 5 min.
+[2026-12-17 16:00:00] [MEDIUM] Unusual port connection: 104.29.133.57 on port 19325 | VT: 0 malicious / 0 suspicious / 92 engines

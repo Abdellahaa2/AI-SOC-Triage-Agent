@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI SOC Triage Report</title>
+<style>
+body { font-family: Segoe UI, sans-serif; background:#0d1117; color:#c9d1d9; padding:30px; }
+h1 { color:#58a6ff; }
+table { width:100%; border-collapse:collapse; background:#161b22; }
+th { background:#21262d; color:#58a6ff; padding:12px; text-align:left; }
+td { padding:10px; border-top:1px solid #30363d; font-size:13px; vertical-align:top; }
+.tag-critical { color:#ff7b72; font-weight:bold; }
+.tag-high { color:#ffa657; font-weight:bold; }
+.tag-medium { color:#e3b341; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>AI SOC Triage Report</h1>
+<p>Generated: 2026-12-18 14:58:16</p>
+<table>
+<tr><th>Severity</th><th>Source</th><th>Alert</th><th>MITRE</th><th>Triage Summary & Actions</th></tr>
+<tr><td class='tag-high'>HIGH</td><td>Mini-SIEM</td><td>Suspicious PowerShell activity: powershell.exe -NoProfile -Command "Invoke-WebRequest -Uri 'http://example.com' -UseBasicParsing"</td><td>T1059.001</td><td>Priority: P2<br>Technique: T1059.001 (PowerShell)<br>Assessment: Likely real threat - requires investigation.<br>Recommended actions: Inspect PowerShell command line and parent process; isolate host if IEX/EncodedCommand/DownloadString is present.</td></tr>
+<tr><td class='tag-high'>HIGH</td><td>Mini-SIEM</td><td>Possible brute force: 8 failed logins in last 5 min.</td><td>T1110</td><td>Priority: P2<br>Technique: T1110 (Brute Force)<br>Assessment: Likely real threat - requires investigation.<br>Recommended actions: Block source IP if threshold reached, check account lockouts and successful logins after failures.</td></tr>
+<tr><td class='tag-medium'>MEDIUM</td><td>Mini-SIEM</td><td>Unusual port connection: 104.29.133.57 on port 19325 | VT: 0 malicious / 0 suspicious / 92 engines</td><td>T1046</td><td>Priority: P3<br>Technique: T1046 (Network Service Discovery)<br>Assessment: Low priority / possibly benign, verify process context.<br>Recommended actions: Identify initiating process (Sysmon ID 1) and block external IP if unauthorized.</td></tr>
+<tr><td class='tag-critical'>CRITICAL</td><td>WebLog Threat Analyzer</td><td>SQL Injection | IP 127.0.0.1 | GET /login?user=admin' OR '1'='1'--&pass=x</td><td>T1190</td><td>Priority: P1<br>Technique: T1190 (Exploit Public-Facing Application)<br>Assessment: Likely real threat - requires investigation.<br>Recommended actions: Review WAF/web logs, check HTTP 500 responses, verify parameterized queries.</td></tr>
+<tr><td class='tag-high'>HIGH</td><td>WebLog Threat Analyzer</td><td>Path Traversal / LFI | IP 127.0.0.1 | GET /../../etc/passwd</td><td>T1006</td><td>Priority: P2<br>Technique: T1006 (Path Traversal)<br>Assessment: Likely real threat - requires investigation.<br>Recommended actions: Verify file access permissions and validate/sanitize file paths.</td></tr>
+<tr><td class='tag-high'>HIGH</td><td>ML Classifier</td><td>ML predicted SQL Injection (confidence 0.403) for: GET /product.php?id=1 UNION SELECT username,password FROM users</td><td>T1190</td><td>Priority: P2<br>Technique: T1190 (Exploit Public-Facing Application)<br>Assessment: Likely real threat - requires investigation.<br>Recommended actions: Review WAF/web logs, check HTTP 500 responses, verify parameterized queries.</td></tr>
+
+</table>
+</body>
+</html>

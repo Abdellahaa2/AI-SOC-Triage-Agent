@@ -1,0 +1,24 @@
+[
+  {
+    "time": "17/Dec/2026:15:40:00 +0000",
+    "ip": "127.0.0.1",
+    "method": "GET",
+    "path": "/login?user=admin' OR '1'='1'--&pass=x",
+    "status": "200",
+    "category": "SQL Injection",
+    "severity": "CRITICAL",
+    "mitre": "T1190",
+    "evidence": "Matched OR 1=1"
+  },
+  {
+    "time": "17/Dec/2026:15:40:05 +0000",
+    "ip": "127.0.0.1",
+    "method": "GET",
+    "path": "/../../etc/passwd",
+    "status": "403",
+    "category": "Path Traversal / LFI",
+    "severity": "HIGH",
+    "mitre": "T1006",
+    "evidence": "Matched ../"
+  }
+]

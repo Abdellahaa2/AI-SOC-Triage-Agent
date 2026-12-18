@@ -1,0 +1,6 @@
+{
+  "sample_request": "GET /product.php?id=1 UNION SELECT username,password FROM users",
+  "predicted_label": "SQL Injection",
+  "confidence": 0.403,
+  "model": "TF-IDF + LogisticRegression"
+}
